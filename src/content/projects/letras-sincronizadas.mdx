@@ -1,0 +1,88 @@
+---
+title: Letras sincronizadas
+summary: Sincroniza la letra de una canción con su audio por versos, palabras o sílabas, y descárgala en LRC, SRT, VTT o JSON. Todo pasa en el navegador.
+tagline: Next.js · React · Web Audio
+date: 2026-12-04
+status: live
+stack: [Next.js, React, TypeScript, Tailwind, Vitest, Vercel]
+cover: ../../assets/projects/letras-sincronizadas/marcar.webp
+coverAlt: La app marcando sílaba a sílaba, con la lista de versos a la izquierda y la vista previa tipo karaoke a la derecha.
+avatar: ../../assets/projects/letras-sincronizadas/avatar.png
+avatarAlt: El ícono de la app, cinco barras blancas de una forma de onda sobre un cuadro azul.
+meta:
+  - en producción
+  - código abierto
+  - sin servidor
+facts:
+  - label: Estado
+    value: en producción
+  - label: Tipo
+    value: app web
+  - label: Formatos
+    value: LRC, SRT, VTT, JSON
+  - label: Licencia
+    value: MIT
+repoUrl: https://github.com/AbelLLontop/lyrics-application
+liveUrl: https://letras.abelitolll.com
+milestones:
+  - title: En producción
+    text: letras.abelitolll.com, lista para usar
+    url: https://letras.abelitolll.com
+  - title: Código abierto
+    text: AbelLLontop/lyrics-application, con licencia MIT
+    url: https://github.com/AbelLLontop/lyrics-application
+steps:
+  - title: Marcar mientras suena
+    text:
+      - Se sube la canción, se pega la letra y se pulsa Enter justo cuando empieza cada verso. Lo resaltado siempre es lo siguiente a marcar.
+      - Se empieza por versos y se afina después por palabras o sílabas. Cambiar de nivel nunca borra lo ya marcado.
+    image: ../../assets/projects/letras-sincronizadas/letra.webp
+    imageAlt: El paso de pegar la letra, con los versos a la izquierda y la vista previa a la derecha.
+  - title: Sílabas en español
+    text:
+      - "La separación en sílabas está escrita para el español: diptongos, hiatos, «qu», «gue/gui» y vocales alargadas como «quiereeee», que quedan enteras en su sílaba."
+      - Es TypeScript puro, sin React ni DOM, con sus tests al lado.
+    tools: [TypeScript, Vitest]
+  - title: Afinar sobre la onda
+    text:
+      - Cada verso se abre ampliado sobre su forma de onda. Se arrastra cada sílaba al punto exacto donde empieza y se estira su franja para fijar cuánto dura.
+      - La onda se calcula en el navegador con la Web Audio API. Los pasajes rápidos se pueden escuchar a 0,75× o 0,5× sin cambiar el tono.
+    image: ../../assets/projects/letras-sincronizadas/afinar.webp
+    imageAlt: El panel para afinar un verso, con cada sílaba marcada sobre la forma de onda.
+  - title: Cuatro formatos de salida
+    text:
+      - LRC para reproductores de música (mejorado, con tiempos por palabra o sílaba), SRT para editores de video, WebVTT con karaoke para la web y JSON para scripts o modelos que generan video.
+      - Un .lrc que ya existe se puede abrir para seguir desde ahí.
+  - title: Nada sale del navegador
+    text:
+      - No hay servidor, ni cuentas, ni subidas. El audio y la letra nunca salen del equipo de quien la usa.
+    tools: [Next.js, React]
+flow:
+  - title: Por fases
+    text:
+      - Se armó en pasos chicos, cada uno funcionando antes del siguiente. Primero subir y reproducir, después la línea activa, el marcado, el karaoke por palabra y al final la pantalla única con la exportación.
+  - title: Claude como par
+    text:
+      - Un CLAUDE.md define el stack, las convenciones y dónde vive cada cosa. Claude escribe, yo reviso y decido qué entra.
+    tools: [Claude]
+  - title: CI en cada PR
+    text:
+      - Conventional Commits validados con commitlint, y lint, tipos, tests y build en cada Pull Request antes de fusionar.
+gallery:
+  - src: ../../assets/projects/letras-sincronizadas/inicio.webp
+    alt: La pantalla de inicio, con los cuatro pasos en grande y el botón para elegir la canción.
+    caption: El inicio. Los cuatro pasos de la app, en una sola pantalla.
+    wide: true
+  - src: ../../assets/projects/letras-sincronizadas/descargar.webp
+    alt: El menú de descarga con los formatos LRC, SRT, WebVTT y JSON.
+    caption: La descarga, en cuatro formatos.
+  - src: ../../assets/projects/letras-sincronizadas/movil.webp
+    alt: La vista previa tipo karaoke en un celular.
+    caption: La vista previa en el celular.
+---
+
+Para un video de letra o un karaoke hay que saber en qué momento exacto suena cada verso, cada palabra y, a veces, cada sílaba. Esta app sirve para eso.
+
+Se sube la canción, se pega la letra y se marca con Enter mientras suena. A la derecha la letra se va llenando como un karaoke, y lo que haya quedado corrido se corrige sobre la forma de onda. Al final se descarga en el formato que pida el reproductor o el editor de video.
+
+Todo pasa en el navegador. No hay servidor, así que los archivos nunca salen del equipo de quien la usa.
